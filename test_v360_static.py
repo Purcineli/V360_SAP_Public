@@ -210,8 +210,8 @@ class TestBuildVirtual360Url(unittest.TestCase):
         self.assertEqual(qs.get("filters[sort]"), ["net_due_date"])
 
     def test_none_business_units_raises(self):
-        """Passar None como business_units deve levantar excecao (nao e lista)."""
-        with self.assertRaises((TypeError, AttributeError)):
+        """Passar None como business_units deve levantar ValueError (o contrato pede lista vazia)."""
+        with self.assertRaises(ValueError):
             build_virtual360_url(self.BASE, None)
 
     def test_all_24_units(self):
