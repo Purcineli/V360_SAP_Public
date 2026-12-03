@@ -55,6 +55,11 @@ def resource_path(relative_path: str, writable: bool = False) -> str:
 
 
 def build_virtual360_url(base_url, business_units, sort_field="net_due_date", sort_direction="dsc"):
+    # ESPELHO de V360.build_virtual360_url. O módulo real não é importável aqui
+    # (flet/playwright têm efeito colateral no import), então esta cópia precisa
+    # acompanhar o contrato do original — guarda de None inclusive.
+    if business_units is None:
+        raise ValueError("business_units não pode ser None. Use lista vazia para remover o filtro de empresa.")
     safe_url = base_url.replace("&amp;amp;", "&").replace("&amp;", "&")
     parsed = urlparse(safe_url)
     qs = parse_qs(parsed.query, keep_blank_values=True)
